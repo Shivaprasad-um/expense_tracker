@@ -7,8 +7,11 @@ from datetime import datetime, date
 from io import BytesIO  # Add this at the top with your other imports
 from flask import Response
 import os
+if os.environ.get("RENDER"):
+    DB = "/tmp/expense_web.db"
+else:
+    DB = os.environ.get("DATABASE_URL", "expense_web.db")
 
-DB = os.environ.get("DATABASE_URL", "expense_web.db")
 CATEGORIES = ["Food", "Rent", "Travel", "Shopping", "Salary", "Entertainment", "Bills", "Pocket Money","Other"]
 
 app = Flask(__name__)
@@ -303,4 +306,5 @@ if __name__ == "__main__":
     with app.app_context():
         init_db()  # create tables when app starts
     app.run(debug=True)
+
 
