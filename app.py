@@ -17,6 +17,10 @@ CATEGORIES = ["Food", "Rent", "Travel", "Shopping", "Salary", "Entertainment", "
 app = Flask(__name__)
 app.secret_key = "replace_this_with_a_random_secret"  # change for production
 
+with app.app_context():
+    init_db()
+
+
 
 def get_conn():
     conn = sqlite3.connect(DB)
@@ -306,5 +310,6 @@ if __name__ == "__main__":
     with app.app_context():
         init_db()  # create tables when app starts
     app.run(debug=True)
+
 
 
